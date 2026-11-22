@@ -24,6 +24,7 @@
 <p>
   <a href="https://rslivebench.space/"><img src="https://img.shields.io/badge/Project-Website-2563EB?style=flat-square" alt="Project website"></a>
   <a href="https://huggingface.co/datasets/erenzhou/RSLiveBench-UAV"><img src="https://img.shields.io/badge/Hugging%20Face-Dataset-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face dataset"></a>
+  <a href="https://www.modelscope.cn/collections/DREAMS_Lab/RSLiveBench-UAV"><img src="https://img.shields.io/badge/ModelScope-Datasets-624AFF?style=flat-square" alt="ModelScope dataset collection"></a>
   <a href="https://arxiv.org/abs/2611.14953"><img src="https://img.shields.io/badge/arXiv-2611.14953-B31B1B?style=flat-square" alt="arXiv paper"></a>
   <a href="https://creativecommons.org/licenses/by/4.0/"><img src="https://img.shields.io/badge/License-CC%20BY%204.0-16A34A?style=flat-square" alt="CC BY 4.0 license"></a>
 </p>
