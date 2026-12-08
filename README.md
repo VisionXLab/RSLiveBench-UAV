@@ -35,9 +35,9 @@
   <a href="https://www.cowarobot.com/home">Cowarobot</a>
 </strong></p>
 
-**Public validation: 928 questions · Server-scored test: 35,491 questions · 17 tasks**
+**December 2026 release: 18,695 Full questions · 928 MiniVal questions · 17 scored tasks**
 
-[Overview](#-overview) · [Benchmark](#-benchmark-at-a-glance) · [Results](#-minival-928-results) · [Dataset](#-dataset) · [Evaluation](#-evaluation) · [Citation](#-citation)
+[Overview](#-overview) · [December release](#december-2026-release-2612) · [Benchmark](#-benchmark-at-a-glance) · [Results](#-minival-928-results) · [Dataset](#-dataset) · [Evaluation](#-evaluation) · [Citation](#-citation)
 
 </div>
 
@@ -45,7 +45,7 @@
 
 RSLiveBench-UAV evaluates how vision-language models understand vehicles, scenes, and spatial relationships in UAV imagery. It spans recognition, 2D and 3D perception, cross-view correspondence, and reasoning.
 
-The benchmark has two evaluation splits:
+The benchmark launched with two Start-10 splits, which remain available:
 
 | Split | Role | Scoring |
 | :--- | :--- | :--- |
@@ -56,7 +56,16 @@ Both splits are hosted in the [Hugging Face dataset](https://huggingface.co/data
 
 Minival-928 balances all 17 task types and was selected to closely preserve model rankings relative to Full. The gold answers for both splits have been human-verified.
 
-Starting in **December 2026**, we will release a new benchmark pair every month: a smaller **public validation set** with answers and a larger **private test set** whose answers remain on the scoring server.
+### December 2026 release (2612)
+
+The first monthly update adds **HD104**, a UAV scene captured on **December 1, 2026**. Full uses a four-scene rolling window. Both December splits are published in separate Hugging Face directories; the Start-10 releases remain available unchanged.
+
+| Release | Questions | Composition | Answer access |
+| :--- | ---: | :--- | :--- |
+| [2612-full](https://huggingface.co/datasets/erenzhou/RSLiveBench-UAV/tree/main/2612-full) | 18,695 | The three most recently captured Start-10 scenes (85, 89, and 91; 14,629 questions), plus 4,066 from HD104. | The release directory contains no answer key. The official score covers all 18,695 questions. |
+| [2612-minival](https://huggingface.co/datasets/erenzhou/RSLiveBench-UAV/tree/main/2612-minival) | 928 | Replaces 239 of the oldest eligible Start-10 MiniVal questions with 239 human-reviewed HD104 questions, matching question subtypes to preserve their distribution. | Only the 689 retained Start-10 labels are included for local scoring. All 239 HD104 labels are withheld. |
+
+The two December splits share 525 questions; MiniVal is not a strict subset of Full. Report results with the exact release ID and do not compare the 689-question local score directly with the official 928-question MiniVal score.
 
 ## ✨ Highlights
 
@@ -88,7 +97,7 @@ Starting in **December 2026**, we will release a new benchmark pair every month:
 
 ## 🔥 Minival-928 results
 
-All 30 models have predictions for the same 928 questions. The 16 **Bundled** runs are included in the [Hugging Face dataset](https://huggingface.co/datasets/erenzhou/RSLiveBench-UAV/tree/main/reference_predictions). The 14 **Rescored** runs were extracted from archived full-benchmark predictions and evaluated with the same Minival-928 release evaluator and gold answers. Their per-question predictions are not currently included in the Hugging Face package.
+These results are for the original **Start-10 MiniVal-928**, not `2612-minival`. All 30 models have predictions for the same 928 Start-10 questions. The 16 **Bundled** runs are included in the [Hugging Face dataset](https://huggingface.co/datasets/erenzhou/RSLiveBench-UAV/tree/main/reference_predictions). The 14 **Rescored** runs were extracted from archived full-benchmark predictions and evaluated with the same Minival-928 release evaluator and gold answers. Their per-question predictions are not currently included in the Hugging Face package.
 
 Scores are percentages (higher is better). **Overall** is the equal-weight mean of the four evaluation groups. Bold marks the highest score in each column. [Download exact scores as CSV](minival_928_30_models.csv).
 
@@ -126,9 +135,10 @@ Scores are percentages (higher is better). **Overall** is the equal-weight mean 
 | GeoLLaVA-8K | 0.83 | 0.00 | 0.00 | 0.00 | 0.21 |
 
 The 16 bundled runs were re-evaluated and their reports matched the shipped `reference_report.json` files exactly. All 14 additional runs passed the 928-question coverage check. Visual-grounding coordinates use each model's recorded protocol; the new runs use `[0, 1000]`. Audited output-format conversions were applied to RynnBrain and SenseNova predictions before scoring.
+
 ## 📦 Dataset
 
-The [Hugging Face dataset repository](https://huggingface.co/datasets/erenzhou/RSLiveBench-UAV) contains both splits. Minival-928 includes English prompts, anonymized images, gold answers, an evaluator, and reference predictions. [Start-10 Full](https://huggingface.co/datasets/erenzhou/RSLiveBench-UAV/tree/main/start10_full) provides prompts, anonymized images, and a prediction template; its complete answer key and scoring service are held on the benchmark server. Minival-928 reveals the answers to the 928 shared Full questions.
+The [Hugging Face dataset repository](https://huggingface.co/datasets/erenzhou/RSLiveBench-UAV) hosts the original Start-10 pair and the December pair. Start-10 MiniVal-928 includes English prompts, anonymized images, gold answers, an evaluator, and reference predictions. [Start-10 Full](https://huggingface.co/datasets/erenzhou/RSLiveBench-UAV/tree/main/start10_full) provides prompts, anonymized images, and a prediction template. Its complete answer key is withheld; Start-10 MiniVal-928 reveals the answers to the 928 shared questions. See the [December release](#december-2026-release-2612) for the different answer-access rules in 2612.
 
 Questions refer to one or two images. For two-image questions, preserve the image order in the question record. Each prompt specifies its answer format; visual-grounding boxes use coordinates normalized to `[0, 1000]` by default.
 
@@ -152,7 +162,13 @@ python evaluator/score_all.py --predictions your_predictions.jsonl --output scor
 
 The evaluator requires Python 3.10+ and uses only the standard library. It reports scores for all 17 tasks, each of the four groups, and an overall score. **The overall score is the equal-weight mean of the four group scores.** See the evaluation guide in the dataset package for task-specific metrics and alternate box-coordinate modes.
 
-### 3. Reproduce reference scores
+### 3. Prepare a December 2026 submission
+
+Use the template for your release: `data/prediction_template.jsonl` for **2612-full**, or `data/submission_template.jsonl` for **2612-minival**. Submit a UTF-8 JSONL file with exactly one record per template question ID and a string `answer`. Do not reuse a submission file across releases.
+
+The Full package's `tools/validate_predictions.py` checks submission format and exact ID coverage; it does not compute scores. The MiniVal package's local evaluator scores only the 689 public legacy items after filtering predictions to their IDs. Official scoring uses the full submitted split (18,695 or 928 questions), including the withheld HD104 labels. It reports all 17 tasks, four group scores, and their equal-weight overall mean. Check [rslivebench.space](https://rslivebench.space/) for release-specific submission availability.
+
+### 4. Reproduce Start-10 reference scores
 
 The package includes predictions from 16 reference model runs:
 
